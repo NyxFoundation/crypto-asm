@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "build/native/hashes"
+ROOT = Path(__file__).resolve().parents[4]
+OUT = ROOT / "lean/CryptoAsm/" / "build/native/hashes"
 
 
 def run(command, *, env=None, binary=False, timeout=180):
@@ -18,7 +18,7 @@ def run(command, *, env=None, binary=False, timeout=180):
 
 
 def lean_environment():
-    prefix = Path(run(["lake", "env", "lean", "--print-prefix"]).strip())
+    prefix = Path(run(["lake", "env", "lean", "--print-prefix"], cwd=ROOT).strip())
     lean_path = run(["lake", "env", "printenv", "LEAN_PATH"]).strip()
     return str(prefix / "bin/lean"), dict(os.environ, LEAN_PATH=lean_path)
 
@@ -39,7 +39,7 @@ def build(modules):
     print(run(["lake", "--no-cache", "build", *targets], timeout=300), end="", flush=True)
     lean, env = lean_environment()
     if "Tests.HashCrypto.ProofAudit" in modules:
-        source = ROOT / "Tests/HashCrypto/ProofAudit.lean"
+        source = ROOT / "lean/CryptoAsm/" / "Tests/HashCrypto/ProofAudit.lean"
         audit = run([lean, str(source)], env=env)
         audit_proofs(audit)
         print(audit, end="", flush=True)
@@ -47,4 +47,4 @@ def build(modules):
 
 
 if __name__ == "__main__":
-    build(["Tests.HashCrypto.ProofAudit", "Tests.HashCrypto.Probe"])
+    build(["CryptoAsm.Tests.HashCrypto.ProofAudit", "Tests.HashCrypto.Probe"])

@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "build/native/sha2"
+ROOT = Path(__file__).resolve().parents[4]
+OUT = ROOT / "lean/CryptoAsm/Tests/AsmCrypto/build/native/sha2"
 
 
 def run(command, *, env=None, binary=False, timeout=180):
@@ -18,9 +18,9 @@ def run(command, *, env=None, binary=False, timeout=180):
 
 
 def lean_environment():
+    full = run(["lake", "env", "printenv", "LEAN_PATH"]).strip()
     prefix = Path(run(["lake", "env", "lean", "--print-prefix"]).strip())
-    paths = (ROOT / ".lake/build/lib/lean", prefix / "lib/lean")
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)))
+    env = dict(os.environ, LEAN_PATH=full)
     return str(prefix / "bin/lean"), env
 
 
@@ -41,9 +41,9 @@ def build(modules):
     print(run(["lake", "build", *modules]), end="", flush=True)
     lean, env = lean_environment()
     if "Tests.AsmCrypto.ProofAudit" in modules:
-        audit_proofs(run([lean, str(ROOT / "Tests/AsmCrypto/ProofAudit.lean")], env=env))
+        audit_proofs(run([lean, str(ROOT / "lean/CryptoAsm/Tests/AsmCrypto/ProofAudit.lean")], env=env))
     return lean, env
 
 
 if __name__ == "__main__":
-    build(["Tests.AsmCrypto.Probe"])
+    build(["CryptoAsm.Tests.AsmCrypto.Probe"])

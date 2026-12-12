@@ -16,7 +16,7 @@ def suite(args, lean, env, width):
     directory.mkdir(parents=True, exist_ok=True)
     cases, messages = reference.fixtures(width)
     reference.write_cases(directory, cases)
-    print(run([lean, "--run", str(ROOT / "Tests/AsmCrypto/Probe.lean"), name, str(directory)],
+    print(run([lean, "--run", str(ROOT / "lean/CryptoAsm/Tests/AsmCrypto/Probe.lean"), name, str(directory)],
               env=env, timeout=300), end="", flush=True)
     constants = b"".join(struct.pack("<Q", k) for k in reference.constants(width))
     assert (directory / "constants.bin").read_bytes() == constants, "fixed table artifact differs"
@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--qemu", default=os.environ.get("QEMU_RISCV64", "qemu-riscv64"))
     parser.add_argument("--prefix", default="riscv64-unknown-elf-")
     args = parser.parse_args()
-    lean, env = build(["Tests.AsmCrypto.ProofAudit", "Tests.AsmCrypto.Probe"])
+    lean, env = build(["CryptoAsm.Tests.AsmCrypto.ProofAudit", "CryptoAsm.Tests.AsmCrypto.Probe"])
     for width in (32, 64):
         suite(args, lean, env, width)
 

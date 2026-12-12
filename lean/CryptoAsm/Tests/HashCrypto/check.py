@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--prefix", default="riscv64-unknown-elf-")
     parser.add_argument("--only", choices=("sha256", "sha512", "hmac", "extract", "expand", "tls", "length512"))
     args = parser.parse_args()
-    build(["Tests.HashCrypto.ProofAudit", "Tests.HashCrypto.Probe"])
+    build(["CryptoAsm.Tests.HashCrypto.ProofAudit", "Tests.HashCrypto.Probe"])
     print(run(["lake", "build", "libp2p-asm-hash-probe"], timeout=300), end="", flush=True)
     kinds = [args.only] if args.only else ["sha256", "sha512", "hmac", "extract", "expand", "tls", "length512"]
     for kind in kinds:
