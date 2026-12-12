@@ -15,7 +15,7 @@ PREFIX = bytes.fromhex('3031300d060960864801650304020105000420')
 
 def sha_table():
     import re
-    text = (HERE.parents[1]/'Libp2pAsm/Spec/Crypto/SHA256.lean').read_text()
+    text = (HERE.parents[1]/'Spec/Crypto/SHA256.lean').read_text()
     values = re.findall(r'0x[0-9a-f]+', text.split('def roundConstants')[1].split('def bigSigma0')[0])
     assert len(values) == 64
     return b''.join(struct.pack('<Q', int(x, 16)) for x in values)

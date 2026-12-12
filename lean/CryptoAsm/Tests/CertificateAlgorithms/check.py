@@ -7,7 +7,7 @@ import sys
 from cases import cases, write_case
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT/"Tests/HashCrypto"))
+sys.path.insert(0, str(ROOT/"lean/CryptoAsm/Tests/HashCrypto"))
 import native
 from build import run
 
@@ -19,7 +19,7 @@ def suite(args, kind):
     for i, case in enumerate(inputs):
         write_case(directory/f"case-{i}", kind, case)
     (directory/"count.txt").write_text(str(len(inputs)))
-    output = run([str(ROOT/".lake/build/bin/libp2p-asm-algorithms-probe"), kind, str(directory)])
+    output = run([str(ROOT/".lake/build/bin/crypto-asm-algorithms-probe"), kind, str(directory)])
     (directory/"model.txt").write_text(output)
     native.prepare(args.prefix, directory)
     script = native.linker(directory)
@@ -36,7 +36,7 @@ def main():
     parser.add_argument("--qemu", default=os.environ.get("QEMU_RISCV64", "qemu-riscv64"))
     parser.add_argument("--prefix", default="riscv64-unknown-elf-")
     args = parser.parse_args()
-    print(run(["lake", "build", "libp2p-asm-algorithms-probe"]), end="", flush=True)
+    print(run(["lake", "build", "crypto-asm-algorithms-probe"]), end="", flush=True)
     for kind in ("signature", "public"):
         suite(args, kind)
 

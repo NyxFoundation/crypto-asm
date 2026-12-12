@@ -41,3 +41,6 @@ def main (args : List String) : IO Unit := do
   for i in List.range count do runCase dir code i
 
 end CryptoAsm.Tests.Certificate
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := CryptoAsm.Tests.Certificate.main args

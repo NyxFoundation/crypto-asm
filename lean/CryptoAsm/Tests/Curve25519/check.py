@@ -11,7 +11,7 @@ from fixtures import cases
 from cases import write_case
 
 # Reuse the frozen SHA suite's generic six-region ELF/snapshot driver.
-sys.path.append(str(ROOT/'Tests/HashCrypto'))
+sys.path.append(str(ROOT/'lean/CryptoAsm/Tests/HashCrypto'))
 import native
 
 

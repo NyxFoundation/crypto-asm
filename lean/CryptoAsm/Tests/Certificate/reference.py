@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[4]
 spec = importlib.util.spec_from_file_location(
-    "certificate_algorithm_patterns", ROOT/"Tests/CertificateAlgorithms/cases.py")
+    "certificate_algorithm_patterns", ROOT/"lean/CryptoAsm/Tests/CertificateAlgorithms/cases.py")
 patterns = importlib.util.module_from_spec(spec)
 import sys
 sys.modules[spec.name] = patterns

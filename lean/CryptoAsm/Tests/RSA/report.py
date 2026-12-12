@@ -47,7 +47,7 @@ def main():
         positives=next(r['cases'] for r in runs if r['directory'].endswith(f'{kind}-positive'))
         assert {2048,2049,2055,2056,3072,4096}<={r['modulusBits'] for r in positives if r['status']==0}
         assert {2,17,66}<={r['exponentBits'] for r in positives if r['status']==0}
-    paths=[p for root in ['Spec','Asm','Refinement'] for p in (ROOT/f'Libp2pAsm/{root}/Crypto/RSA').glob('*.lean')]
+    paths=[p for root in ['Spec','Asm','Refinement'] for p in (ROOT/f'lean/CryptoAsm/{root}/Crypto/RSA').glob('*.lean')]
     for p in paths:
         assert not re.search(r'\b(sorry|native_decide|unsafe|axiom)\b',p.read_text()),p
     total=sum(len(r['cases']) for r in runs)
