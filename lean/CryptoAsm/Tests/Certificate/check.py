@@ -10,9 +10,10 @@ from build import compile_probe, ROOT
 from cases import cases, write_case
 
 # Reuse the existing six-region native harness, not its fixture/reference logic.
-sys.path.insert(0, str(ROOT/"Tests/HashCrypto"))
+sys.path.insert(0, str(ROOT/"lean/CryptoAsm/Tests/HashCrypto"))
+sys.modules.pop('build', None)  # HashCrypto's build, not this directory's
 native_spec = importlib.util.spec_from_file_location(
-    "certificate_native", ROOT/"Tests/HashCrypto/native.py")
+    "certificate_native", ROOT/"lean/CryptoAsm/Tests/HashCrypto/native.py")
 native = importlib.util.module_from_spec(native_spec)
 native_spec.loader.exec_module(native)
 

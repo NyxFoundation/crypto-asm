@@ -12,7 +12,7 @@ from native import ROOT, execute, prepare, run
 
 
 def audit_proofs():
-    report = run(['lake', 'env', 'lean', 'Tests/Aead/ProofAudit.lean'])
+    report = run(['lake', 'env', 'lean', 'lean/CryptoAsm/Tests/Aead/ProofAudit.lean'])
     axioms = re.findall(r'depends on axioms:\s*\[([^]]*)\]', report)
     axioms += [''] * report.count('does not depend on any axioms')
     assert len(axioms) == 10, 'all AEAD lemmas must be audited'
@@ -33,11 +33,11 @@ def main():
     parser.add_argument('--native-only', action='store_true', help='reuse already verified model snapshots')
     args = parser.parse_args()
     if cryptography.__version__ != '49.0.0':
-        raise RuntimeError('Install the pinned test requirements: Tests/Aead/requirements.txt')
+        raise RuntimeError('Install the pinned test requirements: lean/CryptoAsm/Tests/Aead/requirements.txt')
     if not args.native_only:
-        print(run(['lake', 'build', 'libp2p-asm-aead-probe', 'Tests.Aead.SpecMain', 'Tests.Aead.ProofAudit'], timeout=1800), end='', flush=True)
+        print(run(['lake', 'build', 'crypto-asm-aead-probe', 'CryptoAsm.Tests.Aead.SpecMain', 'CryptoAsm.Tests.Aead.ProofAudit'], timeout=1800), end='', flush=True)
         audit_proofs()
-        print(run(['lake', 'env', 'lean', '--run', 'Tests/Aead/SpecMain.lean']), end='', flush=True)
+        print(run(['lake', 'env', 'lean', '--run', 'lean/CryptoAsm/Tests/Aead/SpecMain.lean']), end='', flush=True)
     all_cases = aes_cases() | gcm_cases()
     for kind in args.kinds:
         if kind not in all_cases:
@@ -51,7 +51,7 @@ def main():
             assert json.loads(case_file.read_text()) == cases, 'fixtures changed; rerun model tests'
         else:
             case_file.write_text(serialized)
-            print(run([str(ROOT/'.lake/build/bin/libp2p-asm-aead-probe'), kind, str(directory)],
+            print(run([str(ROOT/'.lake/build/bin/crypto-asm-aead-probe'), kind, str(directory)],
                       timeout=1800), end='', flush=True)
         prepare(args.prefix, directory)
         for i, fixture in enumerate(cases):

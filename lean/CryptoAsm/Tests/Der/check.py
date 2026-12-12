@@ -10,7 +10,7 @@ from cases import decode_cases, encode_cases, decode, supported, write_case
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "lean/CryptoAsm/" / "build/der"
-sys.path.insert(0, str(ROOT / "Tests/HashCrypto"))
+sys.path.insert(0, str(ROOT / "lean/CryptoAsm/Tests/HashCrypto"))
 import native
 from build import run
 
@@ -18,7 +18,7 @@ from build import run
 def oracle(cases):
     selected = [c for c in cases if c.pointer is None and c.available is None
                 and (not c.data or supported(c.data[0]))]
-    output = subprocess.run(["go", "run", str(ROOT/"Tests/Der/oracle.go")],
+    output = subprocess.run(["go", "run", str(ROOT/"lean/CryptoAsm/Tests/Der/oracle.go")],
                             input="".join(c.data.hex()+"\n" for c in selected),
                             capture_output=True, text=True, check=True, timeout=120)
     lines = output.stdout.splitlines()
@@ -38,7 +38,7 @@ def suite(args, kind, cases):
     for i, c in enumerate(cases):
         write_case(directory/f"case-{i}", kind, c)
     (directory/"count.txt").write_text(str(len(cases)))
-    output = run([str(ROOT/".lake/build/bin/libp2p-asm-der-probe"), kind, str(directory)])
+    output = run([str(ROOT/".lake/build/bin/crypto-asm-der-probe"), kind, str(directory)])
     (directory/"model.txt").write_text(output)
     native.prepare(args.prefix, directory)
     script = native.linker(directory)
@@ -55,7 +55,7 @@ def main():
     parser.add_argument("--qemu", default=os.environ.get("QEMU_RISCV64", "qemu-riscv64"))
     parser.add_argument("--prefix", default="riscv64-unknown-elf-")
     args = parser.parse_args()
-    print(run(["lake", "build", "libp2p-asm-der-probe"]), end="", flush=True)
+    print(run(["lake", "build", "crypto-asm-der-probe"]), end="", flush=True)
     oracle(decode_cases())
     suite(args, "decode", decode_cases())
     suite(args, "encode", encode_cases())

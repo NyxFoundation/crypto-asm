@@ -1,6 +1,6 @@
 name = "crypto-asm"
 version = "0.1.0"
-defaultTargets = ["CryptoAsm", "CryptoAsmAsm", "crypto-asm-tests", "crypto-asm-aead-probe", "crypto-asm-hash-probe", "crypto-asm-sha2-probe", "crypto-asm-der-probe", "crypto-asm-weierstrass-probe", "crypto-asm-identity-probe", "crypto-asm-time-probe", "crypto-asm-algorithms-probe", "crypto-asm-rsa-probe", "crypto-asm-kraken-smoke", "CryptoAsm.Tests.Axioms"]
+defaultTargets = ["CryptoAsm", "CryptoAsmAsm", "crypto-asm-tests", "crypto-asm-aead-probe", "crypto-asm-hash-probe", "crypto-asm-sha2-probe", "crypto-asm-der-probe", "crypto-asm-weierstrass-probe", "crypto-asm-identity-probe", "crypto-asm-time-probe", "crypto-asm-algorithms-probe", "crypto-asm-rsa-probe", "crypto-asm-curve-probe", "crypto-asm-certificate-probe", "crypto-asm-kraken-smoke", "CryptoAsm.Tests.Axioms"]
 
 [[require]]
 name = "codec-asm"
@@ -77,3 +77,13 @@ root = "CryptoAsm.Tests.RSA.Probe"
 name = "crypto-asm-kraken-smoke"
 srcDir = "lean"
 root = "CryptoAsm.Tests.KrakenSmoke"
+
+[[lean_exe]]
+name = "crypto-asm-curve-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Curve25519.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-certificate-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Certificate.Probe"

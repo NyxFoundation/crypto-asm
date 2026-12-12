@@ -15,14 +15,15 @@ from native import ROOT, prepare, execute
 
 
 def audit_proofs():
-    subprocess.run(['lake','build','+Tests.RSA.ProofAudit:olean'],cwd=ROOT,check=True,
+    subprocess.run(['lake','build','+CryptoAsm.Tests.RSA.ProofAudit:olean'],cwd=ROOT,check=True,
                    stdout=subprocess.DEVNULL)
-    result=subprocess.run(['lake','env','lean','Tests/RSA/ProofAudit.lean'],cwd=ROOT,
+    result=subprocess.run(['lake','env','lean','lean/CryptoAsm/Tests/RSA/ProofAudit.lean'],cwd=ROOT,
                           check=True,capture_output=True,text=True)
     axioms=re.findall(r'depends on axioms:\s*\[([^]]*)\]',result.stdout)
     assert len(axioms)+result.stdout.count('does not depend on any axioms')==24
     assert all(set(a.replace(',',' ').split()) <= {'propext','Quot.sound','Classical.choice'}
                for a in axioms)
+    (ROOT/'build/rsa').mkdir(parents=True,exist_ok=True)
     (ROOT/'build/rsa/proof-audit.txt').write_text(result.stdout)
     print('PASS 24 kernel-checked helper lemmas and axiom audit',flush=True)
 

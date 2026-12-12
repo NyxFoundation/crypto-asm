@@ -48,3 +48,6 @@ def main (args : List String) : IO Unit := do
   | _ => throw (IO.userError "usage: rsa-probe pkcs|pss directory")
 
 end CryptoAsm.Tests.RSA
+
+-- Lake executables bind the entry point to a root-level main of the root module.
+def main (args : List String) : IO Unit := CryptoAsm.Tests.RSA.main args

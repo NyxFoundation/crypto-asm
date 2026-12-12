@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric import x25519
 from build import ROOT,OUT,run,native_config
-sys.path.append(str(ROOT/'Tests/HashCrypto'))
+sys.path.append(str(ROOT/'lean/CryptoAsm/Tests/HashCrypto'))
 import native
 
 EXPECTED=bytes.fromhex('684cf59ba83309552800ef566f2f4d3c1c3887c49360e3875f2eb94d99532c51')

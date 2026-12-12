@@ -11,15 +11,15 @@ from cases import (parse_cases, varint_cases, id_cases, parse, peer_id,
 
 ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT/"build/identity"
-sys.path.insert(0, str(ROOT/"Tests/HashCrypto"))
+sys.path.insert(0, str(ROOT/"lean/CryptoAsm/Tests/HashCrypto"))
 import native
 from build import run
 
 
 def oracle(cases):
     selected = [c for c in cases if c.input == INPUT and c.available is None]
-    output = subprocess.run(["go", "run", str(ROOT/"Tests/Identity/oracle.go")],
-        cwd=ROOT/"tests/interop/go", input="".join(c.data.hex()+"\n" for c in selected),
+    output = subprocess.run(["go", "run", str(ROOT/"lean/CryptoAsm/Tests/Identity/go/oracle.go")],
+        cwd=ROOT/"lean/CryptoAsm/Tests/Identity/go", input="".join(c.data.hex()+"\n" for c in selected),
         capture_output=True, text=True, check=True, timeout=120)
     lines = output.stdout.splitlines()
     assert len(lines) == len(selected)
@@ -43,7 +43,7 @@ def suite(args, kind, cases):
     for i, c in enumerate(cases):
         write_case(directory/f"case-{i}", kind, c)
     (directory/"count.txt").write_text(str(len(cases)))
-    output = run([str(ROOT/".lake/build/bin/libp2p-asm-identity-probe"), kind, str(directory)])
+    output = run([str(ROOT/".lake/build/bin/crypto-asm-identity-probe"), kind, str(directory)])
     (directory/"model.txt").write_text(output)
     native.prepare(args.prefix, directory)
     script = native.linker(directory)
@@ -60,7 +60,7 @@ def main():
     parser.add_argument("--qemu", default=os.environ.get("QEMU_RISCV64", "qemu-riscv64"))
     parser.add_argument("--prefix", default="riscv64-unknown-elf-")
     args = parser.parse_args()
-    print(run(["lake", "build", "libp2p-asm-identity-probe"]), end="", flush=True)
+    print(run(["lake", "build", "crypto-asm-identity-probe"]), end="", flush=True)
     oracle(parse_cases())
     for kind, cases in (("varint", varint_cases()), ("publickey", parse_cases()), ("peerid", id_cases())):
         suite(args, kind, cases)
