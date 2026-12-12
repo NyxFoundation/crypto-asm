@@ -1,0 +1,79 @@
+name = "crypto-asm"
+version = "0.1.0"
+defaultTargets = ["CryptoAsm", "CryptoAsmAsm", "crypto-asm-tests", "crypto-asm-aead-probe", "crypto-asm-hash-probe", "crypto-asm-sha2-probe", "crypto-asm-der-probe", "crypto-asm-weierstrass-probe", "crypto-asm-identity-probe", "crypto-asm-time-probe", "crypto-asm-algorithms-probe", "crypto-asm-rsa-probe", "crypto-asm-kraken-smoke", "CryptoAsm.Tests.Axioms"]
+
+[[require]]
+name = "codec-asm"
+git = "https://github.com/NyxFoundation/codec-asm"
+rev = "6f6ca3a505e970926cb12ac6b387b20e806435f7"
+
+[[require]]
+name = "Kraken"
+git = "https://github.com/AeneasVerif/kraken"
+rev = "58b530af382b0739e72531ff0a153f284b792873"
+
+[[lean_lib]]
+name = "CryptoAsm"
+srcDir = "lean"
+globs = ["CryptoAsm.Spec.*", "CryptoAsm.Refinement.*", "CryptoAsm.Tests.*"]
+leanOptions = { maxHeartbeats = 10000000 }
+
+[[lean_lib]]
+name = "CryptoAsmAsm"
+srcDir = "asm/rv64"
+globs = ["CryptoAsm.Asm.*"]
+
+[[lean_exe]]
+name = "crypto-asm-tests"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Crypto.Main"
+
+[[lean_exe]]
+name = "crypto-asm-aead-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Aead.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-hash-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.HashCrypto.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-sha2-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.AsmCrypto.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-der-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Der.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-weierstrass-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Weierstrass.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-identity-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.Identity.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-time-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.CertificateTime.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-algorithms-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.CertificateAlgorithms.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-rsa-probe"
+srcDir = "lean"
+root = "CryptoAsm.Tests.RSA.Probe"
+
+[[lean_exe]]
+name = "crypto-asm-kraken-smoke"
+srcDir = "lean"
+root = "CryptoAsm.Tests.KrakenSmoke"
