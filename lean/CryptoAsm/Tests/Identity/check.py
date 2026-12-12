@@ -9,7 +9,7 @@ import sys
 from cases import (parse_cases, varint_cases, id_cases, parse, peer_id,
                    ParseError, INPUT, write_case)
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT/"build/identity"
 sys.path.insert(0, str(ROOT/"Tests/HashCrypto"))
 import native

@@ -84,7 +84,7 @@ def execute(args, directory, width, case, expected):
     assemble(args.prefix, source, directory / "driver.o")
     for kind in ("protocol", "encoded"):
         elf = directory / f"{kind}.elf"
-        run([args.prefix + "ld", "--no-relax", "-T", str(ROOT / "Tests/AsmCrypto/link.ld"),
+        run([args.prefix + "ld", "--no-relax", "-T", str(ROOT / "lean/CryptoAsm/Tests/AsmCrypto/link.ld"),
              "-o", str(elf), str(directory / f"{kind}.o"), str(directory / "driver.o")])
         binary = directory / f"{kind}.bin"
         run([args.prefix + "objcopy", "-O", "binary", "--only-section=.text.protocol",

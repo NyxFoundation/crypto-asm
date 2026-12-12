@@ -8,8 +8,8 @@ import subprocess
 import sys
 from cases import decode_cases, encode_cases, decode, supported, write_case
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "build/der"
+ROOT = Path(__file__).resolve().parents[4]
+OUT = ROOT / "lean/CryptoAsm/" / "build/der"
 sys.path.insert(0, str(ROOT / "Tests/HashCrypto"))
 import native
 from build import run

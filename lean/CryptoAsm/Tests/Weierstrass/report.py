@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 KINDS = ('mul add sub qmul qadd qsub inv qinv pointadd pointmul public ecdh '
          'encodeder parseder signnonce signfailure sign signcompact verify verifycompact verifylow').split()
 

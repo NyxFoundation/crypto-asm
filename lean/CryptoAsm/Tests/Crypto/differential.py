@@ -48,7 +48,7 @@ def expected_rows() -> dict[str, bytes]:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[4]
     result = subprocess.run(
         ["lake", "env", "lean", "--run", "Tests/Crypto/Differential.lean"],
         cwd=root, check=True, text=True, capture_output=True, timeout=180,

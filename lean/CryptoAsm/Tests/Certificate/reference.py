@@ -5,7 +5,7 @@ import importlib.util
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 spec = importlib.util.spec_from_file_location(
     "certificate_algorithm_patterns", ROOT/"Tests/CertificateAlgorithms/cases.py")
 patterns = importlib.util.module_from_spec(spec)

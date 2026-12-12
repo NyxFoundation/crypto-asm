@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from cases import decode_cases, encode_cases, validity_cases, write_case
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT/"Tests/HashCrypto"))
 import native
 from build import run

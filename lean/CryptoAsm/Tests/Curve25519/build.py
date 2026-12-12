@@ -4,8 +4,8 @@ from pathlib import Path
 import subprocess
 import re
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'build/curve25519'
+ROOT = Path(__file__).resolve().parents[4]
+OUT = ROOT / "lean/CryptoAsm/" / "build/curve25519"
 
 
 def run(command, *, env=None, binary=False, timeout=3600):
