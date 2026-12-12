@@ -24,7 +24,7 @@ INITIAL = {
 
 def constants(width):
     name = "SHA256" if width == 32 else "SHA512"
-    source = (_SPECDEP / f"Crypto/{name}.lean").read_text()
+    source = (_SPECDEP / f"lean/CryptoAsm/Spec/Crypto/{name}.lean").read_text()
     table = source.split("def roundConstants", 1)[1].split("#v[", 1)[1].split("]", 1)[0]
     values = tuple(int(value, 16) for value in re.findall(r"0x[0-9a-f]+", table))
     assert len(values) == (64 if width == 32 else 80)

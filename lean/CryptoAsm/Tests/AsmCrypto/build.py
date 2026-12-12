@@ -18,9 +18,9 @@ def run(command, *, env=None, binary=False, timeout=180):
 
 
 def lean_environment():
+    full = run(["lake", "env", "printenv", "LEAN_PATH"]).strip()
     prefix = Path(run(["lake", "env", "lean", "--print-prefix"]).strip())
-    paths = (ROOT / ".lake/build/lib/lean", prefix / "lib/lean")
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)))
+    env = dict(os.environ, LEAN_PATH=full)
     return str(prefix / "bin/lean"), env
 
 

@@ -72,7 +72,7 @@ def required(kind, case):
 
 def tables(kind):
     name = "SHA512" if kind == "sha512" else "SHA256"
-    text = (_SPECDEP / f"Crypto/{name}.lean").read_text()
+    text = (_SPECDEP / f"lean/CryptoAsm/Spec/Crypto/{name}.lean").read_text()
     table = text.split("def roundConstants", 1)[1].split("#v[", 1)[1].split("]", 1)[0]
     return b"".join(struct.pack("<Q", int(x, 16)) for x in re.findall(r"0x[0-9a-f]+", table))
 
