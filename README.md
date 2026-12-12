@@ -29,7 +29,7 @@ TLS label expansion (M2b QUIC-side pieces) belongs to quic-asm per the family
 ruling; the tls-label test coverage rides in quic-asm (`Tests.HashCrypto.ProofAudit`,
 `Tests.HashCrypto` label cases). Provenance: assets extracted from
 [NyxFoundation/p2p-asm](https://github.com/NyxFoundation/p2p-asm) (see `LICENSES/`).
-Family standard: `NyxFoundation/verity@<pinned-sha>/docs/asm-standard/ARCHITECTURE.md`.
+Family standard: [verity@d67f082/docs/asm-standard/ARCHITECTURE.md](https://github.com/NyxFoundation/verity/blob/d67f082ae2f85d1c557bab1e9ed39f13aea9a5f7/docs/asm-standard/ARCHITECTURE.md).
 
 ## Build
 
