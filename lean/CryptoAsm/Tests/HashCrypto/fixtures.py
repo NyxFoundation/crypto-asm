@@ -1,3 +1,4 @@
+from pathlib import Path
 """Public vectors and Python hashlib/hmac oracles; no implementation is imported."""
 
 from dataclasses import dataclass, replace
@@ -5,6 +6,11 @@ import hashlib
 import hmac
 import random
 import re
+import os
+from pathlib import Path as _P2
+_SPECDEP = Path(__file__).resolve().parents[4] / ".lake/packages/crypto-asm"
+from pathlib import Path as _Path
+if not _SPECDEP.exists(): _SPECDEP = Path(__file__).resolve().parents[5] / "crypto-asm-staging"
 import struct
 
 from build import ROOT
@@ -66,7 +72,7 @@ def required(kind, case):
 
 def tables(kind):
     name = "SHA512" if kind == "sha512" else "SHA256"
-    text = (ROOT / f"Libp2pAsm/Spec/Crypto/{name}.lean").read_text()
+    text = (_SPECDEP / f"Crypto/{name}.lean").read_text()
     table = text.split("def roundConstants", 1)[1].split("#v[", 1)[1].split("]", 1)[0]
     return b"".join(struct.pack("<Q", int(x, 16)) for x in re.findall(r"0x[0-9a-f]+", table))
 

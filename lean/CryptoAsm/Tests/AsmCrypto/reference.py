@@ -1,8 +1,14 @@
+from pathlib import Path
 """Independent test-only integer compression and padding; hashlib checks digests."""
 
 import hashlib
 import random
 import re
+import os
+from pathlib import Path as _P2
+_SPECDEP = Path(__file__).resolve().parents[4] / ".lake/packages/crypto-asm"
+from pathlib import Path as _Path
+if not _SPECDEP.exists(): _SPECDEP = Path(__file__).resolve().parents[5] / "crypto-asm-staging"
 import struct
 
 from build import ROOT
@@ -18,7 +24,7 @@ INITIAL = {
 
 def constants(width):
     name = "SHA256" if width == 32 else "SHA512"
-    source = (ROOT / f"Libp2pAsm/Spec/Crypto/{name}.lean").read_text()
+    source = (_SPECDEP / f"Crypto/{name}.lean").read_text()
     table = source.split("def roundConstants", 1)[1].split("#v[", 1)[1].split("]", 1)[0]
     values = tuple(int(value, 16) for value in re.findall(r"0x[0-9a-f]+", table))
     assert len(values) == (64 if width == 32 else 80)
