@@ -1,5 +1,6 @@
 name = "crypto-asm"
 version = "0.1.0"
+testDriver = "«crypto-asm-tests»"
 defaultTargets = ["CryptoAsm", "CryptoAsmAsm", "crypto-asm-tests", "crypto-asm-aead-probe", "crypto-asm-hash-probe", "crypto-asm-sha2-probe", "crypto-asm-der-probe", "crypto-asm-weierstrass-probe", "crypto-asm-identity-probe", "crypto-asm-time-probe", "crypto-asm-algorithms-probe", "crypto-asm-rsa-probe", "crypto-asm-curve-probe", "crypto-asm-certificate-probe", "crypto-asm-kraken-smoke", "CryptoAsm.Tests.Axioms"]
 
 [[require]]
